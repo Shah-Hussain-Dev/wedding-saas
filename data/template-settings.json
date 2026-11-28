@@ -31,13 +31,87 @@
   },
   "royal-lotus": {
     "id": "royal-lotus",
-    "coverImageUrl": "/templates/lotus-courtyard/farman-open.webp",
+    "coverImageUrl": "https://res.cloudinary.com/deki7n2z/image/upload/v1795282039/wedding-saas/template-covers/gbllwx7rzuopbqoufl5s.jpg",
     "trailerVideoUrl": null,
-    "defaultMusicTrack": null,
-    "defaultsJson": {},
+    "defaultMusicTrack": "/templates/lotus-courtyard/music.mp3",
+    "defaultsJson": {
+      "faith": {
+        "religion": "hindu",
+        "sacredVerse": "",
+        "sacredInvocation": "|| श्री गणेशाय नमः ||",
+        "sacredTranslation": ""
+      },
+      "media": {
+        "musicTrack": "/templates/lotus-courtyard/music.mp3",
+        "heroImageUrl": "",
+        "slideshowImages": [
+          "/images/gallery-library/hindu/haveli-royal-vivah.webp",
+          "/images/gallery-library/hindu/vedic-mandap-ceremony.webp",
+          "/images/gallery-library/hindu/lotus-courtyard-sangeet.webp",
+          "/images/gallery-library/universal/starlit-celestial-pier.webp",
+          "/images/gallery-library/universal/botanical-glasshouse-promenade.webp"
+        ]
+      },
+      "couple": {
+        "slug": "ananya-shubham",
+        "brideName": "Ananya",
+        "groomName": "Shubham"
+      },
+      "optional": {
+        "dressCodeText": "Royal Traditional & Festive Indian Attire (Ivory, Rani Pink, Royal Gold)",
+        "showDressCode": false,
+        "showTransport": false,
+        "transportText": "Complimentary Heritage Shuttles available from City Palace Gate 2"
+      },
+      "dateVenue": {
+        "venueName": "The Royal Lotus Palace",
+        "weddingDate": "2026-12-22",
+        "weddingTime": "05:00 PM onwards",
+        "venueAddress": "Fatehsagar Lake Road, Udaipur, Rajasthan 313001, India"
+      },
+      "ceremonies": {
+        "eventsJson": [
+          {
+            "date": "Dec 21, 2026",
+            "name": "Shree Ganesh Sthapana",
+            "time": "09:00 AM",
+            "venue": "Temple Courtyard",
+            "enabled": true
+          },
+          {
+            "date": "Dec 21, 2026",
+            "name": "Mehendi & Sangeet",
+            "time": "06:00 PM",
+            "venue": "Mughal Gardens Pavilion",
+            "enabled": true
+          },
+          {
+            "date": "Dec 22, 2026",
+            "name": "Haldi Ceremony",
+            "time": "10:30 AM",
+            "venue": "Lotus Pool Deck",
+            "enabled": true
+          },
+          {
+            "date": "Dec 22, 2026",
+            "name": "The Sacred Pheras",
+            "time": "05:30 PM",
+            "venue": "Lakeview Mandap",
+            "enabled": true
+          },
+          {
+            "date": "Dec 22, 2026",
+            "name": "Royal Reception",
+            "time": "08:30 PM",
+            "venue": "Grand Ballroom",
+            "enabled": true
+          }
+        ]
+      }
+    },
     "marketingJson": {},
-    "updatedBy": null,
-    "updatedAt": "2026-11-17T16:12:28.860Z"
+    "updatedBy": "support@wedinvites.in",
+    "updatedAt": "2026-11-21T17:27:25.687Z"
   },
   "royal-heritage": {
     "id": "royal-heritage",
@@ -45,63 +119,14 @@
     "trailerVideoUrl": "/videos/royal-heritage.mp4",
     "defaultMusicTrack": "/templates/royal-heritage/music.mp3",
     "defaultsJson": {
-      "couple": {
-        "brideName": "Riya",
-        "groomName": "Kabir",
-        "slug": "riya-kabir"
-      },
       "faith": {
         "religion": "universal",
-        "sacredInvocation": "",
         "sacredVerse": "",
+        "sacredInvocation": "",
         "sacredTranslation": ""
       },
-      "dateVenue": {
-        "weddingDate": "2027-11-24",
-        "weddingTime": "06:30 PM onwards",
-        "venueName": "Villa Bellavista & Azure Waterfront Estate",
-        "venueAddress": "Lakeside Royal Riviera Pavilion, Lake Como / Udaipur Heritage Valley 313001"
-      },
-      "ceremonies": {
-        "eventsJson": [
-          {
-            "name": "Welcome Mehendi & Waterfront Celebration",
-            "enabled": true,
-            "venue": "The Bougainvillea Terrace",
-            "date": "November 23, 2027",
-            "time": "04:00 PM"
-          },
-          {
-            "name": "Sun-Kissed Haldi & Golden Celebration",
-            "enabled": true,
-            "venue": "The Sunken Olive Grove & Poolside",
-            "date": "November 24, 2027",
-            "time": "10:30 AM"
-          },
-          {
-            "name": "Baraat Swagat & Grand Procession",
-            "enabled": true,
-            "venue": "The Archway Courtyard",
-            "date": "November 24, 2027",
-            "time": "04:30 PM"
-          },
-          {
-            "name": "The Sacred Vows / Vivah & Nikah",
-            "enabled": true,
-            "venue": "Lakeside Starlight Arch Mandap",
-            "date": "November 24, 2027",
-            "time": "06:30 PM"
-          },
-          {
-            "name": "The Grand Waterfront Banquet",
-            "enabled": true,
-            "venue": "The Villa Grand Promenade",
-            "date": "November 24, 2027",
-            "time": "08:30 PM onwards"
-          }
-        ]
-      },
       "media": {
+        "musicTrack": "/templates/royal-heritage/music.mp3",
         "heroImageUrl": "",
         "slideshowImages": [
           "/templates/royal-heritage/couple-arch.jpg",
@@ -110,29 +135,144 @@
           "/templates/royal-heritage/villa-terrace.jpg",
           "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1200&auto=format&fit=crop"
-        ],
-        "musicTrack": "/templates/royal-heritage/music.mp3"
+        ]
+      },
+      "couple": {
+        "slug": "riya-kabir",
+        "brideName": "Riya",
+        "groomName": "Kabir"
       },
       "optional": {
-        "showDressCode": true,
         "dressCodeText": "We invite our gracious guests to celebrate in soft powder blues, sun-washed ivory, coral accents, linen suits, or traditional regal attire.",
+        "showDressCode": true,
         "showTransport": false,
         "transportText": ""
+      },
+      "dateVenue": {
+        "venueName": "Villa Bellavista & Azure Waterfront Estate",
+        "weddingDate": "2027-11-24",
+        "weddingTime": "06:30 PM onwards",
+        "venueAddress": "Lakeside Royal Riviera Pavilion, Lake Como / Udaipur Heritage Valley 313001"
+      },
+      "ceremonies": {
+        "eventsJson": [
+          {
+            "date": "November 23, 2027",
+            "name": "Welcome Mehendi & Waterfront Celebration",
+            "time": "04:00 PM",
+            "venue": "The Bougainvillea Terrace",
+            "enabled": true
+          },
+          {
+            "date": "November 24, 2027",
+            "name": "Sun-Kissed Haldi & Golden Celebration",
+            "time": "10:30 AM",
+            "venue": "The Sunken Olive Grove & Poolside",
+            "enabled": true
+          },
+          {
+            "date": "November 24, 2027",
+            "name": "Baraat Swagat & Grand Procession",
+            "time": "04:30 PM",
+            "venue": "The Archway Courtyard",
+            "enabled": true
+          },
+          {
+            "date": "November 24, 2027",
+            "name": "The Sacred Vows / Vivah & Nikah",
+            "time": "06:30 PM",
+            "venue": "Lakeside Starlight Arch Mandap",
+            "enabled": true
+          },
+          {
+            "date": "November 24, 2027",
+            "name": "The Grand Waterfront Banquet",
+            "time": "08:30 PM onwards",
+            "venue": "The Villa Grand Promenade",
+            "enabled": true
+          }
+        ]
       }
     },
     "marketingJson": {},
     "updatedBy": "support@wedinvites.in",
-    "updatedAt": "2026-11-21T16:40:29.178Z"
+    "updatedAt": "2026-11-21T16:40:29.185Z"
   },
   "royal-majesty": {
     "id": "royal-majesty",
     "coverImageUrl": "/templates/royal-majesty/ballroom-terrace.jpg",
-    "trailerVideoUrl": null,
-    "defaultMusicTrack": null,
-    "defaultsJson": {},
+    "trailerVideoUrl": "/videos/royal-majesty.mp4",
+    "defaultMusicTrack": "/templates/royal-majesty/music.mp3",
+    "defaultsJson": {
+      "faith": {
+        "religion": "universal",
+        "sacredVerse": "",
+        "sacredInvocation": "",
+        "sacredTranslation": ""
+      },
+      "media": {
+        "musicTrack": "/templates/royal-majesty/music.mp3",
+        "heroImageUrl": "",
+        "slideshowImages": [
+          "/templates/royal-majesty/couple-portrait.jpg",
+          "/templates/royal-majesty/ballroom-terrace.jpg",
+          "/templates/royal-majesty/couple-portrait.jpg",
+          "/templates/royal-majesty/ballroom-terrace.jpg"
+        ]
+      },
+      "couple": {
+        "slug": "avantika-aditya",
+        "brideName": "Avantika",
+        "groomName": "Aditya"
+      },
+      "optional": {
+        "dressCodeText": "Ladies are graciously requested to wear soft powder blues, pearl ivory gowns, or formal gowns. Gentlemen in black-tie or midnight blue evening suits.",
+        "showDressCode": true,
+        "showTransport": false,
+        "transportText": ""
+      },
+      "dateVenue": {
+        "venueName": "The Grand Regency Palace & Lakeside Pavilion",
+        "weddingDate": "2027-09-18",
+        "weddingTime": "06:00 PM onwards",
+        "venueAddress": "Royal Lake View Boulevard, Lake Pavilion Estate"
+      },
+      "ceremonies": {
+        "eventsJson": [
+          {
+            "date": "September 17, 2027",
+            "name": "The Royal Welcome Celebration & High Tea",
+            "time": "04:30 PM",
+            "venue": "The Orangerie & Rose Gardens",
+            "enabled": true
+          },
+          {
+            "date": "September 17, 2027",
+            "name": "The Candlelight Sangeet & Musical Gala",
+            "time": "07:30 PM",
+            "venue": "The Grand Mirror Ballroom",
+            "enabled": true
+          },
+          {
+            "date": "September 18, 2027",
+            "name": "The Grand Procession & Solemn Matrimony",
+            "time": "05:00 PM",
+            "venue": "The Lakeside Chandelier Rotunda",
+            "enabled": true
+          },
+          {
+            "date": "September 18, 2027",
+            "name": "The Imperial Ball & Waterfront Banquet",
+            "time": "08:00 PM onwards",
+            "venue": "The Royal Promenade & Pavilion",
+            "enabled": true
+          }
+        ]
+      }
+    },
     "marketingJson": {},
-    "updatedBy": null,
-    "updatedAt": "2026-11-20T10:18:57.185Z"
+    "updatedBy": "support@wedinvites.in",
+    "updatedAt": "2026-11-21T17:11:14.634Z"
   },
   "modern-minimal": {
     "id": "modern-minimal",
@@ -305,10 +445,85 @@
     "id": "royal-grace",
     "coverImageUrl": "/templates/royal-grace/botanical-palace.jpg",
     "trailerVideoUrl": null,
-    "defaultMusicTrack": null,
-    "defaultsJson": {},
+    "defaultMusicTrack": "/audio/kudmayi-royale.mp3",
+    "defaultsJson": {
+      "couple": {
+        "brideName": "Samaira",
+        "groomName": "Vivaan",
+        "slug": "samaira-vivaan"
+      },
+      "faith": {
+        "religion": "universal",
+        "sacredInvocation": "",
+        "sacredVerse": "",
+        "sacredTranslation": ""
+      },
+      "dateVenue": {
+        "weddingDate": "2027-11-22",
+        "weddingTime": "06:30 PM onwards",
+        "venueName": "The Oberoi Grand Botanical Pavilion & Glasshouse Estate",
+        "venueAddress": "Lakeside Royal Garden Road, Udaipur, Rajasthan 313001"
+      },
+      "ceremonies": {
+        "eventsJson": [
+          {
+            "name": "Mehendi & Floral Garden Celebration",
+            "enabled": true,
+            "venue": "The Conservatory Lawn",
+            "date": "November 21, 2027",
+            "time": "03:30 PM"
+          },
+          {
+            "name": "Sangeet & Sufi Gala Night",
+            "enabled": true,
+            "venue": "The Royal Glasshouse Ballroom",
+            "date": "November 21, 2027",
+            "time": "07:30 PM"
+          },
+          {
+            "name": "Auspicious Haldi & Phoolon Ki Holi",
+            "enabled": true,
+            "venue": "Sunken Courtyard Lotus Pool",
+            "date": "November 22, 2027",
+            "time": "10:30 AM"
+          },
+          {
+            "name": "Baraat Swagat & Sacred Vivah Ceremony",
+            "enabled": true,
+            "venue": "The Grand Botanical Arch Pavilion",
+            "date": "November 22, 2027",
+            "time": "05:30 PM"
+          },
+          {
+            "name": "Grand Reception & Toast to Forever",
+            "enabled": true,
+            "venue": "The Moonlight Palace Terrace",
+            "date": "November 22, 2027",
+            "time": "08:30 PM"
+          }
+        ]
+      },
+      "media": {
+        "heroImageUrl": "",
+        "slideshowImages": [
+          "/templates/crimson-royale/gallery-1.webp",
+          "/templates/crimson-royale/gallery-2.webp",
+          "/templates/crimson-royale/gallery-3.webp",
+          "/templates/crimson-royale/gallery-4.webp",
+          "/templates/crimson-royale/gallery-5.webp",
+          "/templates/crimson-royale/gallery-6.webp"
+        ],
+        "musicTrack": "/audio/kudmayi-royale.mp3"
+      },
+      "optional": {
+        "showDressCode": true,
+        "dressCodeText": "We invite our cherished guests to celebrate in soft olive greens, champagne ivory, sage velvet, antique gold, or regal formal attire.",
+        "showTransport": false,
+        "transportText": ""
+      }
+    },
     "marketingJson": {},
-    "updatedBy": null,
-    "updatedAt": "2026-11-20T10:16:59.687Z"
+    "updatedBy": "support@wedinvites.in",
+    "updatedAt": "2026-11-28T16:59:49.152Z"
   }
 }

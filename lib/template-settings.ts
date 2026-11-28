@@ -6,6 +6,7 @@ import {
   getTemplatePosterUrl,
   getTemplateTrailerUrlOrEmpty,
 } from "@/lib/template-trailer";
+import { getTemplateDefaultSongUrl } from "@/lib/template-music";
 import { TEMPLATE_META, type TemplateId } from "@/lib/template-meta";
 import {
   buildTemplatePricingConfig,
@@ -199,10 +200,12 @@ function applyDefaultsJson(
     if (defaultsJson.media.musicTrack) out.musicTrack = defaultsJson.media.musicTrack;
   }
 
+  const fallbackSong = getTemplateDefaultSongUrl(String(out.templateId ?? ""));
   const music =
     defaultMusicTrack?.trim() ||
     defaultsJson.media?.musicTrack?.trim() ||
-    String(out.musicTrack ?? "");
+    String(out.musicTrack ?? "") ||
+    fallbackSong;
   if (music) out.musicTrack = music;
 
   if (defaultsJson.optional) {
@@ -349,9 +352,7 @@ export async function getAllTemplateCatalogEntries(): Promise<Record<string, Tem
     const coverImageUrl = settings?.coverImageUrl?.trim() || getTemplatePosterUrl(id);
     const trailerVideoUrl =
       settings?.trailerVideoUrl?.trim() || getTemplateTrailerUrlOrEmpty(id);
-    const defaultMusicTrack =
-      settings?.defaultMusicTrack?.trim() ||
-      String(getTemplateDefaultData(id)?.musicTrack ?? `/templates/${id}/music.mp3`);
+    const defaultMusicTrack = getTemplateDefaultSongUrl(id, settings?.defaultMusicTrack);
 
     catalog[id] = {
       id,

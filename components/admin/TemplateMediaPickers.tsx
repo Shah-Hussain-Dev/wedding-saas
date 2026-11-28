@@ -14,6 +14,9 @@ import {
   X,
   Sparkle,
   VideoCamera,
+  MusicNotes,
+  SpeakerSlash,
+  MagnifyingGlass,
 } from "@phosphor-icons/react";
 import { ImageUploader } from "@/components/media/ImageUploader";
 import {
@@ -21,6 +24,11 @@ import {
   getTemplateTrailerUrlOrEmpty,
   TEMPLATE_POSTER_MAP,
 } from "@/lib/template-trailer";
+import { CURATED_AUDIO_TRACKS } from "@/lib/audio-tracks";
+import {
+  getTemplateDefaultSongUrl,
+  getTrackDetails,
+} from "@/lib/template-music";
 
 export interface CoverPresetItem {
   id: string;
@@ -750,6 +758,423 @@ export function TemplateVideoPicker({
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
+                className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 transition-colors cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================================================
+// TEMPLATE SONG PICKER (Step 1 Catalog & Media)
+// ============================================================================
+
+interface TemplateSongPickerProps {
+  selectedUrl: string;
+  onChange: (url: string) => void;
+  templateId: string;
+}
+
+export function TemplateSongPicker({
+  selectedUrl,
+  onChange,
+  templateId,
+}: TemplateSongPickerProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [playingTrackUrl, setPlayingTrackUrl] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState<
+    "all" | "indian" | "pakistani" | "sufi" | "classical" | "universal"
+  >("all");
+  const [customAudioInput, setCustomAudioInput] = useState(selectedUrl || "");
+
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const defaultSongUrl = getTemplateDefaultSongUrl(templateId);
+  const activeUrl = (selectedUrl || "").trim();
+  const trackDetails = getTrackDetails(activeUrl);
+
+  useEffect(() => {
+    setCustomAudioInput(selectedUrl || "");
+  }, [selectedUrl]);
+
+  // Handle Play/Pause toggle
+  const togglePlay = (url: string) => {
+    if (!url) return;
+
+    if (playingTrackUrl === url) {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      setPlayingTrackUrl(null);
+    } else {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      audio.play().catch((err) => {
+        console.warn("Audio preview playback failed:", err);
+      });
+      audio.onended = () => setPlayingTrackUrl(null);
+      setPlayingTrackUrl(url);
+    }
+  };
+
+  // Stop audio when modal closes or component unmounts
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
+  const filteredTracks = CURATED_AUDIO_TRACKS.filter((track) => {
+    const matchesCategory =
+      activeCategory === "all" || track.category === activeCategory;
+    const matchesSearch =
+      !searchQuery.trim() ||
+      track.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      track.artist.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (track.tag && track.tag.toLowerCase().includes(searchQuery.toLowerCase()));
+    return matchesCategory && matchesSearch;
+  });
+
+  return (
+    <div className="space-y-3">
+      {/* Header with Title and Reset to Default */}
+      <div className="flex items-center justify-between">
+        <label className="font-sans text-xs font-bold text-[#18211E]">
+          Default soundtrack (background music)
+        </label>
+        <button
+          type="button"
+          onClick={() => {
+            onChange(defaultSongUrl);
+            if (audioRef.current) {
+              audioRef.current.pause();
+              setPlayingTrackUrl(null);
+            }
+          }}
+          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#073D31] hover:underline cursor-pointer"
+          title="Reset to template's signature default soundtrack"
+        >
+          <ArrowCounterClockwise size={13} weight="bold" />
+          <span>Use default soundtrack</span>
+        </button>
+      </div>
+
+      {/* Active Soundtrack Display Card */}
+      <div className="relative overflow-hidden rounded-2xl border border-[#073D31]/15 bg-stone-900/5 p-3.5 space-y-3">
+        <div className="flex flex-col sm:flex-row gap-3.5 items-start sm:items-center justify-between">
+          <div className="flex items-center gap-3 min-w-0">
+            {/* Play / Pause button for active track */}
+            {activeUrl ? (
+              <button
+                type="button"
+                onClick={() => togglePlay(activeUrl)}
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-all shadow-sm cursor-pointer ${
+                  playingTrackUrl === activeUrl
+                    ? "bg-[#073D31] text-[#C8A45E] scale-105"
+                    : "bg-[#073D31]/10 text-[#073D31] hover:bg-[#073D31]/20"
+                }`}
+                title={playingTrackUrl === activeUrl ? "Pause preview" : "Play preview"}
+                aria-label={playingTrackUrl === activeUrl ? "Pause soundtrack preview" : "Play soundtrack preview"}
+              >
+                {playingTrackUrl === activeUrl ? (
+                  <Pause size={18} weight="fill" />
+                ) : (
+                  <Play size={18} weight="fill" className="ml-0.5" />
+                )}
+              </button>
+            ) : (
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-stone-200 text-stone-500">
+                <SpeakerSlash size={20} weight="bold" />
+              </div>
+            )}
+
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-bold text-stone-800 truncate">
+                  {trackDetails.title}
+                </span>
+                {trackDetails.flag && (
+                  <span className="text-xs">{trackDetails.flag}</span>
+                )}
+                {trackDetails.tag && (
+                  <span className="rounded-md bg-[#073D31]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#073D31]">
+                    {trackDetails.tag}
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-stone-500 truncate mt-0.5">
+                {trackDetails.artist} {trackDetails.duration ? `· ${trackDetails.duration}` : ""}
+              </p>
+              <p className="text-[10px] text-stone-400 font-mono truncate mt-0.5 max-w-xs sm:max-w-md">
+                {activeUrl || "Muted (no audio)"}
+              </p>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end pt-1 sm:pt-0">
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#073D31] px-3.5 py-1.5 text-xs font-bold text-[#F7F4ED] hover:bg-[#073D31]/90 transition-colors cursor-pointer shadow-xs"
+            >
+              <MusicNotes size={15} weight="bold" />
+              <span>Change Song</span>
+            </button>
+
+            {activeUrl ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onChange("");
+                  if (audioRef.current) {
+                    audioRef.current.pause();
+                    setPlayingTrackUrl(null);
+                  }
+                }}
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 hover:text-red-700 hover:bg-red-50 hover:border-red-200 transition-colors cursor-pointer"
+                title="Mute audio by default for this template"
+              >
+                <SpeakerSlash size={14} weight="bold" />
+                <span>Mute</span>
+              </button>
+            ) : null}
+          </div>
+        </div>
+      </div>
+
+      {/* Soundtrack Selection Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
+          <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl border border-stone-200 overflow-hidden">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4 bg-[#FCFBF7]">
+              <div>
+                <h3 className="font-serif text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <MusicNotes size={20} className="text-[#C8A45E]" weight="fill" />
+                  <span>Select Template Default Soundtrack</span>
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Choose the background music that automatically plays for guests when visiting this invitation.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsModalOpen(false);
+                  if (audioRef.current) {
+                    audioRef.current.pause();
+                    setPlayingTrackUrl(null);
+                  }
+                }}
+                className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-700 cursor-pointer"
+                aria-label="Close dialog"
+              >
+                <X size={18} weight="bold" />
+              </button>
+            </div>
+
+            {/* Modal Controls: Search & Category Filter */}
+            <div className="p-4 border-b border-stone-100 bg-white space-y-3">
+              <div className="relative">
+                <MagnifyingGlass
+                  size={16}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400"
+                />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search tracks by title, artist, or ceremony tag..."
+                  className="w-full rounded-xl border border-stone-200 pl-10 pr-4 py-2.5 text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-[#073D31]"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 text-xs"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+
+              {/* Category Filter Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+                {[
+                  { id: "all", label: "All Songs" },
+                  { id: "indian", label: "Trending Indian" },
+                  { id: "pakistani", label: "Pakistani & Coke Studio" },
+                  { id: "sufi", label: "Sacred Nikah & Sufi" },
+                  { id: "classical", label: "Vedic Classical" },
+                  { id: "universal", label: "Universal Royal" },
+                ].map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveCategory(cat.id as any)}
+                    className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
+                      activeCategory === cat.id
+                        ? "bg-[#073D31] text-[#F7F4ED]"
+                        : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Track List */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
+              {filteredTracks.map((track) => {
+                const isSelected = activeUrl === track.url;
+                const isCurrentPlaying = playingTrackUrl === track.url;
+
+                return (
+                  <div
+                    key={track.id}
+                    className={`flex items-center justify-between gap-3 p-3 rounded-xl border transition-all ${
+                      isSelected
+                        ? "border-[#073D31] bg-[#073D31]/5 shadow-xs"
+                        : "border-stone-200/90 bg-white hover:border-[#073D31]/30 hover:bg-stone-50/70"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      {/* Play / Pause button */}
+                      <button
+                        type="button"
+                        onClick={() => togglePlay(track.url)}
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors cursor-pointer ${
+                          isCurrentPlaying
+                            ? "bg-[#073D31] text-[#C8A45E]"
+                            : "bg-stone-100 text-stone-700 hover:bg-[#073D31]/10 hover:text-[#073D31]"
+                        }`}
+                        title={isCurrentPlaying ? "Pause preview" : "Play preview"}
+                      >
+                        {isCurrentPlaying ? (
+                          <Pause size={15} weight="fill" />
+                        ) : (
+                          <Play size={15} weight="fill" className="ml-0.5" />
+                        )}
+                      </button>
+
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-stone-900 truncate">
+                            {track.title}
+                          </span>
+                          <span className="text-xs shrink-0">{track.flag}</span>
+                          {track.tag && (
+                            <span className="rounded bg-[#C8A45E]/15 px-1.5 py-0.2 text-[9px] font-bold text-[#8B6914] shrink-0">
+                              {track.tag}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-stone-500 truncate mt-0.5">
+                          {track.artist} · {track.duration}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 flex items-center gap-2">
+                      {isSelected ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#073D31] px-3 py-1.5 text-[11px] font-bold text-[#F7F4ED]">
+                          <Check size={13} weight="bold" />
+                          <span>Active</span>
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onChange(track.url);
+                            setIsModalOpen(false);
+                            if (audioRef.current) {
+                              audioRef.current.pause();
+                              setPlayingTrackUrl(null);
+                            }
+                          }}
+                          className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-[#073D31] hover:text-[#F7F4ED] hover:border-[#073D31] transition-all cursor-pointer"
+                        >
+                          Select
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Custom Audio URL Section */}
+              <div className="rounded-xl border border-dashed border-stone-300 p-4 space-y-2 mt-4 bg-stone-50/50">
+                <label className="block text-xs font-bold text-stone-700">
+                  Or enter custom soundtrack URL (Cloudinary / Hosted MP3):
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={customAudioInput}
+                    onChange={(e) => setCustomAudioInput(e.target.value)}
+                    placeholder="https://res.cloudinary.com/.../wedding-song.mp3 or /audio/song.mp3"
+                    className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs bg-white text-stone-800 focus:outline-none focus:border-[#073D31]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (customAudioInput.trim()) {
+                        onChange(customAudioInput.trim());
+                        setIsModalOpen(false);
+                        if (audioRef.current) {
+                          audioRef.current.pause();
+                          setPlayingTrackUrl(null);
+                        }
+                      }
+                    }}
+                    className="shrink-0 rounded-lg bg-[#073D31] px-4 py-2 text-xs font-bold text-[#F7F4ED] hover:bg-[#073D31]/90 transition-colors cursor-pointer"
+                  >
+                    Apply
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="border-t border-stone-200 px-5 py-3 bg-stone-50 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => {
+                  onChange("");
+                  setIsModalOpen(false);
+                  if (audioRef.current) {
+                    audioRef.current.pause();
+                    setPlayingTrackUrl(null);
+                  }
+                }}
+                className="text-xs font-semibold text-stone-500 hover:text-stone-800 cursor-pointer"
+              >
+                Set to None (Silent)
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsModalOpen(false);
+                  if (audioRef.current) {
+                    audioRef.current.pause();
+                    setPlayingTrackUrl(null);
+                  }
+                }}
                 className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 transition-colors cursor-pointer"
               >
                 Close

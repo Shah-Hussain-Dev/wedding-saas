@@ -26,6 +26,7 @@ import { AudioTrackSelector } from "@/components/media/AudioTrackSelector";
 import {
   TemplateCoverPicker,
   TemplateVideoPicker,
+  TemplateSongPicker,
 } from "@/components/admin/TemplateMediaPickers";
 import {
   RELIGION_PRESETS,
@@ -39,7 +40,7 @@ import {
 import { writeCustomizerDraft } from "@/lib/customizer-preview-sync";
 
 const ADMIN_STEPS = [
-  { id: 1, title: "Catalog & media", subtitle: "Cover, trailer, copy", icon: Tag },
+  { id: 1, title: "Catalog & media", subtitle: "Cover, trailer, soundtrack", icon: Tag },
   { id: 2, title: "The couple", subtitle: "Demo names & faith", icon: Heart },
   { id: 3, title: "Sacred copy", subtitle: "Invocation & verses", icon: Sparkle },
   { id: 4, title: "Date & venue", subtitle: "Demo schedule", icon: Calendar },
@@ -155,6 +156,11 @@ export function TemplateAdminEditor({ templateId }: TemplateAdminEditorProps) {
         setCoverImageUrl(settings.coverImageUrl ?? "");
         setTrailerVideoUrl(settings.trailerVideoUrl ?? "");
         setDescriptionOverride(settings.marketingJson?.descriptionOverride ?? "");
+        if (settings.defaultMusicTrack !== undefined && settings.defaultMusicTrack !== null) {
+          setMusicTrack(String(settings.defaultMusicTrack));
+        } else if (d.musicTrack) {
+          setMusicTrack(String(d.musicTrack));
+        }
 
         if (d.brideName) setBrideName(String(d.brideName));
         if (d.groomName) setGroomName(String(d.groomName));
@@ -317,6 +323,11 @@ export function TemplateAdminEditor({ templateId }: TemplateAdminEditorProps) {
                 <TemplateVideoPicker
                   selectedUrl={trailerVideoUrl}
                   onChange={setTrailerVideoUrl}
+                  templateId={normalizedId}
+                />
+                <TemplateSongPicker
+                  selectedUrl={musicTrack}
+                  onChange={setMusicTrack}
                   templateId={normalizedId}
                 />
                 <label className="block">

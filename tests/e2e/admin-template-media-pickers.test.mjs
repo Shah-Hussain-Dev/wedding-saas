@@ -13,7 +13,7 @@ test("Admin Template Configuration - Interactive Cover Photo & Trailer Video Sel
   const pickersContent = fs.readFileSync(pickersPath, "utf-8");
   const editorContent = fs.readFileSync(editorPath, "utf-8");
 
-  await t.test("Exports TemplateCoverPicker and TemplateVideoPicker components", () => {
+  await t.test("Exports TemplateCoverPicker, TemplateVideoPicker, and TemplateSongPicker components", () => {
     assert.ok(
       pickersContent.includes("export function TemplateCoverPicker"),
       "Must export TemplateCoverPicker"
@@ -21,6 +21,10 @@ test("Admin Template Configuration - Interactive Cover Photo & Trailer Video Sel
     assert.ok(
       pickersContent.includes("export function TemplateVideoPicker"),
       "Must export TemplateVideoPicker"
+    );
+    assert.ok(
+      pickersContent.includes("export function TemplateSongPicker"),
+      "Must export TemplateSongPicker"
     );
   });
 
@@ -57,12 +61,36 @@ test("Admin Template Configuration - Interactive Cover Photo & Trailer Video Sel
     assert.ok(pickersContent.includes("Upload Custom"), "Must provide option to upload custom photo to Cloudinary");
   });
 
-  await t.test("TemplateAdminEditor integrates TemplateCoverPicker and TemplateVideoPicker in Step 1", () => {
+  await t.test("TemplateAdminEditor integrates TemplateCoverPicker, TemplateVideoPicker, and TemplateSongPicker in Step 1", () => {
     assert.ok(editorContent.includes("<TemplateCoverPicker"), "Step 1 must use TemplateCoverPicker");
     assert.ok(editorContent.includes("<TemplateVideoPicker"), "Step 1 must use TemplateVideoPicker");
+    assert.ok(editorContent.includes("<TemplateSongPicker"), "Step 1 must use TemplateSongPicker");
     assert.ok(
       !editorContent.includes('placeholder="/templates/…/opening.mp4"'),
       "Step 1 must not contain raw text input for trailer video path"
+    );
+  });
+
+  await t.test("TemplateSongPicker provides 1-click default soundtrack reset and audio preview", () => {
+    const musicLibPath = path.resolve("lib/template-music.ts");
+    assert.ok(fs.existsSync(musicLibPath), "lib/template-music.ts must exist");
+    const musicLibContent = fs.readFileSync(musicLibPath, "utf-8");
+
+    assert.ok(
+      musicLibContent.includes("export const TEMPLATE_DEFAULT_SONG_MAP"),
+      "Must define TEMPLATE_DEFAULT_SONG_MAP"
+    );
+    assert.ok(
+      pickersContent.includes("Use default soundtrack"),
+      "Must provide 1-click option to reset to template signature default soundtrack"
+    );
+    assert.ok(
+      pickersContent.includes("Change Song"),
+      "Must provide Change Song button opening soundtrack modal"
+    );
+    assert.ok(
+      pickersContent.includes("Select Template Default Soundtrack"),
+      "Must provide modal title for soundtrack selector"
     );
   });
 });
