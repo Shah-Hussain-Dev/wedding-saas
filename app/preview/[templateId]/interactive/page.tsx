@@ -457,6 +457,7 @@ function InteractivePreviewInner({ templateId }: InteractivePreviewProps) {
             </Link>
           </div>
 
+          {/* Sandbox floating customizer panel commented out on preview
           {!showCustomizerSubmitChrome ? (
           <>
           <div
@@ -533,6 +534,7 @@ function InteractivePreviewInner({ templateId }: InteractivePreviewProps) {
           )}
           </>
           ) : null}
+          */}
         </>
       )}
     </div>
