@@ -45,17 +45,8 @@ export default function EditInvitationPage({ params }: EditInvitationPageProps) 
         if (response.ok) {
           const data = await response.json();
           const trans = data.translations || {};
-          let bParents = data.brideParents || data.couple?.brideParents || trans.brideParents || "";
-          let gParents = data.groomParents || data.couple?.groomParents || trans.groomParents || "";
-          
-          // If Pawan/Gargi and parents are still default Sharma/Verma, update to Agrahari
-          if (
-            (data.groomName?.toLowerCase().includes("pawan") || data.brideName?.toLowerCase().includes("gargi")) &&
-            (!bParents || bParents.includes("Sharma") || !gParents || gParents.includes("Verma"))
-          ) {
-            bParents = "Swargiya Bindu Agrahari & Shri Vinay Agrahari";
-            gParents = "Smt. Vimla Devi & Shri Mahendra Agrahari";
-          }
+          const bParents = data.brideParents || data.couple?.brideParents || trans.brideParents || "";
+          const gParents = data.groomParents || data.couple?.groomParents || trans.groomParents || "";
 
           setInitialData({
             ...data,
@@ -84,11 +75,11 @@ export default function EditInvitationPage({ params }: EditInvitationPageProps) 
       setInitialData({
         id: id || "demo-invitation-id",
         templateId: "royal-lotus",
-        brideName: "Gargi Agrahari",
-        groomName: "Pawan Agrahari",
-        brideParents: "Swargiya Bindu Agrahari & Shri Vinay Agrahari",
-        groomParents: "Smt. Vimla Devi & Shri Mahendra Agrahari",
-        slug: id === "demo-invitation-id" ? "gargi-pawan-agrahari" : id,
+        brideName: "Ananya Sharma",
+        groomName: "Shubham Verma",
+        brideParents: "Smt. Sunita & Shri Rajesh Sharma",
+        groomParents: "Smt. Meenakshi & Shri Alok Verma",
+        slug: id === "demo-invitation-id" ? "ananya-shubham" : id,
         weddingDate: "2026-12-22",
         weddingTime: "06:30 PM onwards",
         venueName: "The Ridgewood Grand Palace",

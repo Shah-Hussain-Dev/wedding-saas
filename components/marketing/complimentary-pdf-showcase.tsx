@@ -21,23 +21,23 @@ const PdfPreviewModal = dynamic(
 );
 
 const SAMPLE_PDF_DATA = {
-  brideName: "Heena",
-  groomName: "Arshad",
-  weddingDate: "2026-10-12",
+  brideName: "Zoya",
+  groomName: "Ayaan",
+  weddingDate: "2027-10-12",
   weddingTime: "7:30 p.m.",
-  venueName: "Gomti Lawn",
-  venueAddress: "Sitapur Road, Lucknow",
-  hostNames: "Mrs. & Mr. Hashmat Khan",
+  venueName: "The Royal Crescent Lawns",
+  venueAddress: "Heritage Garden Road, Udaipur, Rajasthan",
+  hostNames: "Mrs. & Mr. Tariq Siddiqui",
   hostRelation: "of their Son",
-  parentageDetails: "D/o Mohd. Nizamuddin",
-  rsvpContact: "Khan Family & Relatives",
+  parentageDetails: "D/o Begum & Janab Imran Qureshi",
+  rsvpContact: "Siddiqui Family & Relatives",
   complimentsText: "With Best Compliments from All Friends",
   recipientName: "Respected Guests & Family",
   recipientCity: "",
   eventTitle: "Dawat-e-Walima",
   events: [
-    { name: "Sacred Nikah & Barat", time: "05:00 PM", venue: "Gomti Lawn" },
-    { name: "Dawat-e-Walima", time: "07:30 PM", venue: "Grand Banquet" },
+    { name: "Sacred Nikah & Barat", time: "05:00 PM", venue: "The Royal Crescent Lawns" },
+    { name: "Dawat-e-Walima", time: "07:30 PM", venue: "Grand Palace Banquet" },
   ],
 };
 
@@ -140,9 +140,9 @@ export function ComplimentaryPdfShowcase() {
                       <p className="text-[9px] text-stone-500 font-sans">Formal Banquet Card</p>
                     </div>
                     <div className="space-y-1 text-[8.5px] text-stone-600 font-sans text-center">
-                      <p className="italic text-[#8C6D23]">Mrs. &amp; Mr. Hashmat Khan</p>
+                      <p className="italic text-[#8C6D23]">Mrs. &amp; Mr. Tariq Siddiqui</p>
                       <p>Cordially invite you to celebrate</p>
-                      <p className="font-serif font-bold text-[#18211E] text-[10px]">Heena &amp; Arshad</p>
+                      <p className="font-serif font-bold text-[#18211E] text-[10px]">Zoya &amp; Ayaan</p>
                     </div>
                   </div>
                   <div className="pt-1.5 border-t border-stone-200 text-center">
@@ -169,8 +169,8 @@ export function ComplimentaryPdfShowcase() {
                     </div>
                     <div className="space-y-1 text-[8.5px] text-stone-200/90 font-sans text-center">
                       <p className="text-[#E1C98E] font-arabic text-[10px]">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-                      <p className="font-serif font-bold text-white text-[11px]">Heena &amp; Arshad</p>
-                      <p className="text-stone-300 text-[8px]">Monday, 12 October 2026</p>
+                      <p className="font-serif font-bold text-white text-[11px]">Zoya &amp; Ayaan</p>
+                      <p className="text-stone-300 text-[8px]">Tuesday, 12 October 2027</p>
                     </div>
                   </div>
                   <div className="pt-1.5 border-t border-[#C8A45E]/30 flex items-center justify-between text-[8px] text-[#E1C98E] font-sans">

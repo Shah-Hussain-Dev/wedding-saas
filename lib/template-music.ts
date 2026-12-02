@@ -20,7 +20,7 @@ export const TEMPLATE_DEFAULT_SONG_MAP: Record<string, string> = {
 
   // Universal & Celestial Royal Masterpieces
   "celestial-rose": "/audio/wedding-ambience.mp3",
-  "imperial-palace": "/audio/ramayana-tera-mera-rang.mp3",
+  "imperial-palace": "/templates/imperial-palace/music.mp3",
   "royal-elegance": "/audio/wedding-ambience.mp3",
   "royal-majesty": "/audio/ranjha-acoustic.mp3",
   "royal-heritage": "/templates/royal-heritage/music.mp3",

@@ -60,9 +60,9 @@ export function ReceptionCardRenderer({
   });
 
   const eventTime = receptionEvent?.time || data.weddingTime || "7:30 p.m.";
-  const eventVenue = receptionEvent?.venue || data.venueName || "GOMTI LAWN";
+  const eventVenue = receptionEvent?.venue || data.venueName || "THE ROYAL CRESCENT LAWNS";
   const eventAddress =
-    data.venueAddress || "Opp. Shia P.G. College, Sitapur Road, Lucknow";
+    data.venueAddress || "Heritage Garden Road, Udaipur, Rajasthan";
 
   // Host Names fallback matching tradition
   const hostNames =
@@ -72,7 +72,7 @@ export function ReceptionCardRenderer({
       ? "Mrs. & Mr. Alok Verma"
       : tokens.tradition === "universal"
       ? "Mrs. & Mr. Vikram Malhotra"
-      : "Mrs. & Mr. Hashmat Khan");
+      : "Mrs. & Mr. Tariq Siddiqui");
   const hostRelation = data.hostRelation || "of their Son";
 
   // Bride Parentage fallback matching tradition
@@ -83,7 +83,7 @@ export function ReceptionCardRenderer({
       ? "D/o Shri Rajesh Sharma"
       : tokens.tradition === "universal"
       ? "D/o Mr. Arvind Kapoor"
-      : "D/o Mohd. Nizamuddin");
+      : "D/o Janab Imran Qureshi");
 
   // RSVP lines fallback matching tradition
   const rsvpLines = data.rsvpContact
@@ -99,8 +99,8 @@ export function ReceptionCardRenderer({
         "With Best Compliments from All Relatives & Friends",
       ]
     : [
-        "Peer Khan, Suhail Khan, Mohd. Kaif Khan",
-        "Mohd. Arif Khan, Mohd. Asif Khan, Anas Khan",
+        "Siddiqui & Qureshi Family",
+        "With Best Compliments from All Relatives & Friends",
       ];
 
   const compliments =

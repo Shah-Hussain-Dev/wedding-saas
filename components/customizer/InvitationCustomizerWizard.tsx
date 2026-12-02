@@ -1424,7 +1424,7 @@ export function InvitationCustomizerWizard({
                     <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
                       {religion === "muslim"
                         ? "Bride's Parents (Walidain)"
-                        : "Bride&apos;s Parents (Mataji &amp; Pitaji)"}
+                        : "Bride's Parents (Mataji & Pitaji)"}
                     </label>
                     <input
                       type="text"
@@ -1432,16 +1432,15 @@ export function InvitationCustomizerWizard({
                       onChange={(e) => setBrideParents(e.target.value)}
                       placeholder={
                         religion === "muslim"
-                          ? "e.g. Begum Farzana & Janab Faisal Khan"
-                          : "e.g. Swargiya Bindu Agrahari & Shri Vinay Agrahari"
+                          ? "e.g. Begum Amina & Janab Tariq Siddiqui"
+                          : "e.g. Smt. Sunita & Shri Rajesh Sharma"
                       }
-                      /* Fallback reference: placeholder="e.g. Swargiya Bindu Agrahari & Shri Vinay Agrahari" */
                       className="w-full px-4 py-3 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 bg-stone-50/50 text-stone-900"
                     />
                     <span className="text-[10px] text-stone-400 mt-1 block">
                       {religion === "muslim"
                         ? "Mention mother & father names (e.g. Begum / Janab / Mrs. & Mr.)"
-                        : "Mention mother & father names (e.g. Smt. / Shri / Swargiya)"}
+                        : "Mention mother & father names (e.g. Smt. / Shri / Mrs. & Mr.)"}
                     </span>
                   </div>
 
@@ -1449,7 +1448,7 @@ export function InvitationCustomizerWizard({
                     <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
                       {religion === "muslim"
                         ? "Groom's Parents (Walidain)"
-                        : "Groom&apos;s Parents (Mataji &amp; Pitaji)"}
+                        : "Groom's Parents (Mataji & Pitaji)"}
                     </label>
                     <input
                       type="text"
@@ -1457,10 +1456,9 @@ export function InvitationCustomizerWizard({
                       onChange={(e) => setGroomParents(e.target.value)}
                       placeholder={
                         religion === "muslim"
-                          ? "e.g. Begum Nasibun Nisha & Janab Abrar Husain"
-                          : "e.g. Smt. Vimla Devi & Shri Mahendra Agrahari"
+                          ? "e.g. Begum Rukhsar & Janab Imran Qureshi"
+                          : "e.g. Smt. Meenakshi & Shri Alok Verma"
                       }
-                      /* Fallback reference: placeholder="e.g. Smt. Vimla Devi & Shri Mahendra Agrahari" */
                       className="w-full px-4 py-3 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 bg-stone-50/50 text-stone-900"
                     />
                     <span className="text-[10px] text-stone-400 mt-1 block">

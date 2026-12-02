@@ -35,17 +35,17 @@ describe('Dynamic Parents Names Customization & Template Synchronization', () =>
     );
     assert.match(
       wizardContent,
-      /Bride&apos;s Parents \(Mataji &amp; Pitaji\)/s,
+      /Bride's Parents \(Mataji & Pitaji\)/s,
       'Wizard must render clear label for Bride Parents'
     );
     assert.match(
       wizardContent,
-      /Groom&apos;s Parents \(Mataji &amp; Pitaji\)/s,
+      /Groom's Parents \(Mataji & Pitaji\)/s,
       'Wizard must render clear label for Groom Parents'
     );
     assert.match(
       wizardContent,
-      /placeholder="e\.g\. Swargiya Bindu Agrahari & Shri Vinay Agrahari"/s,
+      /"e\.g\. Smt\. Sunita & Shri Rajesh Sharma"/s,
       'Wizard input must have culturally respectful placeholder'
     );
   });
@@ -90,39 +90,39 @@ describe('Dynamic Parents Names Customization & Template Synchronization', () =>
     );
   });
 
-  test('Feature 4: Edit Page defaults Pawan & Gargi Agrahari parents correctly', () => {
+  test('Feature 4: Edit Page uses generic demo fallback parents', () => {
     assert.match(
       editPageContent,
-      /Swargiya Bindu Agrahari & Shri Vinay Agrahari/s,
-      'Edit page must supply Swargiya Bindu Agrahari & Shri Vinay Agrahari'
+      /Smt\. Sunita & Shri Rajesh Sharma/s,
+      'Edit page must supply Smt. Sunita & Shri Rajesh Sharma demo fallback'
     );
     assert.match(
       editPageContent,
-      /Smt\. Vimla Devi & Shri Mahendra Agrahari/s,
-      'Edit page must supply Smt. Vimla Devi & Shri Mahendra Agrahari'
+      /Smt\. Meenakshi & Shri Alok Verma/s,
+      'Edit page must supply Smt. Meenakshi & Shri Alok Verma demo fallback'
     );
   });
 
-  test('Feature 5: Royal Lotus template default and data.json reflect updated parents', () => {
+  test('Feature 5: Royal Lotus template default and data.json reflect generic demo parents', () => {
     assert.equal(
       lotusData.couple.brideParents,
-      'Swargiya Bindu Agrahari & Shri Vinay Agrahari',
-      'royal-lotus data.json couple.brideParents must be updated'
+      'Smt. Sunita & Shri Rajesh Sharma',
+      'royal-lotus data.json couple.brideParents must use generic demo parents'
     );
     assert.equal(
       lotusData.couple.groomParents,
-      'Smt. Vimla Devi & Shri Mahendra Agrahari',
-      'royal-lotus data.json couple.groomParents must be updated'
+      'Smt. Meenakshi & Shri Alok Verma',
+      'royal-lotus data.json couple.groomParents must use generic demo parents'
     );
     assert.match(
       lotusPageContent,
-      /Swargiya Bindu Agrahari & Shri Vinay Agrahari/s,
-      'royal-lotus page.tsx must use Swargiya Bindu Agrahari & Shri Vinay Agrahari as default'
+      /Smt\. Sunita & Shri Rajesh Sharma/s,
+      'royal-lotus page.tsx must use Smt. Sunita & Shri Rajesh Sharma as default'
     );
     assert.match(
       lotusPageContent,
-      /Smt\. Vimla Devi & Shri Mahendra Agrahari/s,
-      'royal-lotus page.tsx must use Smt. Vimla Devi & Shri Mahendra Agrahari as default'
+      /Smt\. Meenakshi & Shri Alok Verma/s,
+      'royal-lotus page.tsx must use Smt. Meenakshi & Shri Alok Verma as default'
     );
   });
 

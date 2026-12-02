@@ -367,71 +367,72 @@
   "imperial-palace": {
     "id": "imperial-palace",
     "coverImageUrl": "/templates/imperial-palace/doors-hero.jpg",
-    "trailerVideoUrl": null,
-    "defaultMusicTrack": "/audio/ramayana-tera-mera-rang.mp3",
+    "trailerVideoUrl": "/videos/royal-elegance-royal.mp4",
+    "defaultMusicTrack": "/templates/imperial-palace/music.mp3",
     "defaultsJson": {
       "faith": {
-        "religion": "hindu",
-        "sacredVerse": "मङ्गलम् भगवान विष्णुः मङ्गलम् गरुडध्वजः । मङ्गलम् पुण्डरीकाक्षः मङ्गलाय तनो हरिः ॥",
-        "sacredInvocation": "॥ श्री गणेशाय नमः ॥",
-        "sacredTranslation": "May Lord Ganesha and the Divine Trinity bless this sacred matrimonial union with eternal joy, harmony, and prosperity."
+        "religion": "universal",
+        "sacredVerse": "",
+        "sacredInvocation": "",
+        "sacredTranslation": ""
       },
       "media": {
-        "musicTrack": "/audio/ramayana-tera-mera-rang.mp3",
+        "musicTrack": "/templates/imperial-palace/music.mp3",
         "heroImageUrl": "",
         "slideshowImages": [
-          "/images/gallery-library/hindu/haveli-royal-vivah.webp",
-          "/images/gallery-library/hindu/vedic-mandap-ceremony.webp",
-          "/images/gallery-library/hindu/lotus-courtyard-sangeet.webp",
-          "/images/gallery-library/universal/starlit-celestial-pier.webp",
-          "/images/gallery-library/universal/botanical-glasshouse-promenade.webp"
+          "/templates/imperial-palace/couple-portrait.jpg",
+          "/templates/imperial-palace/bride-portrait.jpg",
+          "/templates/imperial-palace/ballroom.jpg",
+          "/templates/imperial-palace/art-gallery.jpg",
+          "/templates/imperial-palace/staircase.jpg",
+          "/templates/imperial-palace/doors-hero.jpg"
         ]
       },
       "couple": {
-        "slug": "nidhi-virendra",
-        "brideName": "Nidhi",
-        "groomName": "Virendra"
+        "slug": "tara-kabir",
+        "brideName": "Tara",
+        "groomName": "Kabir"
       },
       "optional": {
-        "dressCodeText": "",
-        "showDressCode": false,
+        "dressCodeText": "Imperial Black Tie, Royal Sherwanis, or Champagne & Burgundy Evening Attire.",
+        "showDressCode": true,
         "showTransport": false,
         "transportText": ""
       },
       "dateVenue": {
-        "venueName": "Gomti Lawn",
-        "weddingDate": "2026-12-23",
-        "weddingTime": "06:00 PM IST",
-        "venueAddress": "khadra lucknow"
+        "venueName": "The Grand Imperial Palace & Sovereign Estate",
+        "weddingDate": "2027-10-24",
+        "weddingTime": "06:00 PM onwards",
+        "venueAddress": "Jagmandir Island, Udaipur, Rajasthan 313001"
       },
       "ceremonies": {
         "eventsJson": [
           {
             "date": "Friday, October 22, 2027",
-            "name": "Tel Poojan/Haldi ",
+            "name": "The Sunlit Welcoming",
             "time": "11:00 AM",
-            "venue": "Monday, DEC 01 2026",
+            "venue": "The Imperial Orangery & South Courtyard",
             "enabled": true
           },
           {
             "date": "Friday, October 22, 2027",
-            "name": "Maatra Poojan/Mehndi",
+            "name": "The Twilight Conservatory Gala",
             "time": "06:30 PM",
-            "venue": "Tuesday, DEC 02 2026",
+            "venue": "The Glass Pavilions & Rose Gardens",
             "enabled": true
           },
           {
             "date": "Saturday, October 23, 2027",
-            "name": "Shubh Vivah",
+            "name": "The Sacred Solemnisation",
             "time": "04:30 PM",
-            "venue": "Wednesday, DEC 03 2026",
+            "venue": "The Sovereign Chapel & Ivory Hall",
             "enabled": true
           },
           {
             "date": "Saturday, October 23, 2027",
-            "name": "Vidai",
-            "time": "08:00 PM",
-            "venue": "Thursday, DEC 04 2026",
+            "name": "The Grand Burgundy Ball",
+            "time": "08:00 PM onwards",
+            "venue": "The Sovereign Hall of Mirrors",
             "enabled": true
           }
         ]
@@ -439,7 +440,7 @@
     },
     "marketingJson": {},
     "updatedBy": "support@wedinvites.in",
-    "updatedAt": "2026-11-21T15:26:10.966Z"
+    "updatedAt": "2026-12-02T13:30:00.000Z"
   },
   "royal-grace": {
     "id": "royal-grace",
