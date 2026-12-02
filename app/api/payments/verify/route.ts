@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Missing verification parameters" }, { status: 400 });
     }
 
-    // Verify signature if secret is provided, otherwise accept sandbox mock
+    // Verify signature if secret is provided; never bypass in production
     let isValid = false;
     if (process.env.RAZORPAY_KEY_SECRET) {
       try {
@@ -39,9 +39,12 @@ export async function POST(req: NextRequest) {
         console.warn("Signature check exception:", sigErr);
         isValid = false;
       }
-    } else {
-      console.warn("RAZORPAY_KEY_SECRET not set. Allowing sandbox verification.");
+    } else if (process.env.NODE_ENV !== "production") {
+      console.warn("RAZORPAY_KEY_SECRET not set in dev. Allowing sandbox verification.");
       isValid = true;
+    } else {
+      console.error("RAZORPAY_KEY_SECRET is missing in production.");
+      return NextResponse.json({ error: "Payment verification unavailable" }, { status: 500 });
     }
 
     if (!isValid) {

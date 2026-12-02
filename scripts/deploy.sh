@@ -40,6 +40,8 @@ main() {
   echo "🗄️ 3. Generating Prisma Client and syncing database..."
   npx prisma generate
   npx prisma db push --accept-data-loss || npx prisma db push
+  echo "🔒 Enforcing Supabase RLS & privilege hardening..."
+  node scripts/harden-supabase-rls.mjs
 
   echo "🏗️ 4. Building Next.js production bundle..."
   NODE_OPTIONS="--max-old-space-size=2048" npm run build

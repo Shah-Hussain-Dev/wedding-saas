@@ -104,5 +104,7 @@ export const authOptions: AuthOptions = {
     error: "/login",
     verifyRequest: "/login",
   },
-  secret: process.env.NEXTAUTH_SECRET || "unfold_wedding_secret_key_2026_dev_mode",
+  secret:
+    process.env.NEXTAUTH_SECRET ||
+    (process.env.NODE_ENV !== "production" ? "unfold_wedding_secret_key_2026_dev_mode" : undefined),
 };
